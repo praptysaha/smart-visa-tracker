@@ -1,12 +1,13 @@
-﻿# Smart Visa & Travel Document Tracker
+# Smart Visa & Travel Document Tracker
 
-A full-stack web application that helps travelers manage passports, visas, travel documents, expiry reminders, and travel records.
+A full-stack web application that helps travelers manage passports, visas, travel documents, expiry reminders, travel insurance, vaccination records, and travel history in one place.
 
 ## Live Demo
 
-- Frontend: https://smart-visa-tracker-murex.vercel.app
-- Backend: https://smart-visa-tracker-95ux.onrender.com
-- API Health: https://smart-visa-tracker-95ux.onrender.com/api/health
+- **Frontend:** https://smart-visa-tracker-murex.vercel.app
+- **Backend:** https://smart-visa-tracker-95ux.onrender.com
+- **API Health:** https://smart-visa-tracker-95ux.onrender.com/api/health
+- **GitHub Repository:** https://github.com/praptysaha/smart-visa-tracker
 
 ## Features
 
@@ -15,14 +16,15 @@ A full-stack web application that helps travelers manage passports, visas, trave
 - Password Change and Reset
 - Passport Management
 - Visa Management
-- Travel Document Upload and Download
+- Secure Travel Document Upload, Download and Delete
+- Cloudinary Authenticated Document Storage
 - Automatic Expiry Reminders (90, 60 and 30 days)
 - Email Notifications
 - Dashboard Analytics
-- Travel History
+- Travel History and Visa Usage
 - Destination Preparation Checklists
 - Vaccination Records
-- Travel Insurance
+- Travel Insurance Management
 - Visa Renewal History
 - Potential Visa Overstay Warnings
 
@@ -43,56 +45,86 @@ A full-stack web application that helps travelers manage passports, visas, trave
 - JWT
 - Nodemailer
 - Multer
+- Cloudinary
 - Helmet
+- Express Rate Limit
+
+## Document Storage
+
+- Uploaded documents are stored using Cloudinary authenticated storage.
+- Supported formats: PDF, JPG, JPEG and PNG.
+- Maximum upload size: 5 MB.
+- Document metadata is stored in MongoDB.
+- Downloads use short-lived signed URLs through the authenticated backend.
+- Deleting a document also removes its Cloudinary file.
+- Previously uploaded local files are not automatically migrated to Cloudinary. Files on temporary hosting storage may not remain available after a restart or redeployment.
+
+**Privacy Note:** Do not upload sensitive real travel documents unless you have reviewed the storage provider's privacy policy, terms, and applicable data-protection requirements.
 
 ## Installation
 
 Clone the repository:
 
-    git clone https://github.com/praptysaha/smart-visa-tracker.git
+```bash
+git clone https://github.com/praptysaha/smart-visa-tracker.git
+cd smart-visa-tracker
+```
 
-    cd smart-visa-tracker
+### Backend Setup
 
-Backend setup:
+```bash
+cd backend
+npm install
+npm run dev
+```
 
-    cd backend
-    npm install
-    npm run dev
+### Frontend Setup
 
-Frontend setup (in another terminal):
+Open another terminal:
 
-    cd frontend
-    npm install
-    npm run dev
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend runs at `http://localhost:5173`.
 
 ## Environment Variables
 
-Create backend/.env with your own values:
+Create `backend/.env` with your own credentials:
 
-    PORT=5000
-    MONGODB_URI=your_mongodb_connection_string
-    JWT_SECRET=your_secure_jwt_secret
-    EMAIL_USER=your_email_address
-    EMAIL_APP_PASSWORD=your_email_app_password
-    FRONTEND_URL=http://localhost:5173
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
+EMAIL_USER=your_email_address
+EMAIL_APP_PASSWORD=your_email_app_password
+FRONTEND_URL=http://localhost:5173
 
-Create frontend/.env with:
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+```
 
-    VITE_API_URL=http://localhost:5000/api
+Create `frontend/.env`:
 
-Never commit environment files or expose credentials.
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Never commit `.env` files or expose credentials. Use your own environment variables for deployment.
 
 ## Deployment
 
-- Frontend: Vercel
-- Backend: Render
-- Database: MongoDB Atlas
-
-Note: Uploaded documents currently use backend file storage. Temporary hosting filesystems may not retain uploaded files permanently. Persistent external storage should be configured before relying on production uploads.
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** MongoDB Atlas
+- **Document Storage:** Cloudinary
 
 ## Disclaimer
 
-This application is for personal travel document organization. It does not provide legal or immigration advice or verify official government requirements. Always check requirements with the relevant authorities.
+This application is designed for personal travel document organization and tracking. It does not provide legal or immigration advice, verify official government requirements, or guarantee visa eligibility. Always confirm travel and immigration requirements with the relevant official authorities.
 
 ## Author
 
