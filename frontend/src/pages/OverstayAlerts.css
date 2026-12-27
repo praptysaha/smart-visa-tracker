@@ -1,0 +1,270 @@
+
+.overstay-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 24px;
+    color: #1f2937;
+}
+
+.overstay-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    margin-bottom: 28px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.overstay-back-button:hover {
+    background: #f3f4f6;
+}
+
+.overstay-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.overstay-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.overstay-header h1 {
+    margin: 0 0 8px;
+    color: #111827;
+    font-size: 30px;
+}
+
+.overstay-header p {
+    margin: 0;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+.overstay-warning-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid #fcd34d;
+    border-left: 5px solid #d97706;
+    border-radius: 10px;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.overstay-warning-banner svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.overstay-warning-banner strong {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 16px;
+}
+
+.overstay-warning-banner p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.overstay-message,
+.overstay-error {
+    padding: 16px;
+    margin: 20px 0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.overstay-message {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.overstay-error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.overstay-list-section {
+    margin-top: 30px;
+}
+
+.overstay-list-section h2 {
+    margin: 0 0 8px;
+    color: #111827;
+    font-size: 23px;
+}
+
+.overstay-subtitle {
+    margin: 0 0 22px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.overstay-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.overstay-card {
+    padding: 22px;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.overstay-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.overstay-card-header h3 {
+    margin: 0 0 6px;
+    color: #111827;
+    font-size: 19px;
+}
+
+.overstay-card-header p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.overstay-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #fee2e2;
+    color: #991b1b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.overstay-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.overstay-details p {
+    margin: 0;
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.overstay-details strong {
+    color: #1f2937;
+}
+
+.overstay-card-note {
+    padding: 12px;
+    margin: 18px 0 0;
+    border-radius: 7px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.overstay-empty {
+    padding: 45px 20px;
+    border: 1px dashed #d1d5db;
+    border-radius: 12px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.overstay-empty svg {
+    margin-bottom: 12px;
+    color: #16a34a;
+}
+
+.overstay-empty h3 {
+    margin: 0 0 8px;
+    color: #111827;
+}
+
+.overstay-empty p {
+    margin: 0;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+.overstay-manage-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.overstay-manage-button:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 768px) {
+    .overstay-page {
+        padding: 22px 16px;
+    }
+
+    .overstay-header h1 {
+        font-size: 24px;
+    }
+
+    .overstay-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .overstay-header {
+        align-items: flex-start;
+    }
+
+    .overstay-header-icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .overstay-header h1 {
+        font-size: 21px;
+    }
+
+    .overstay-warning-banner {
+        padding: 15px;
+    }
+}

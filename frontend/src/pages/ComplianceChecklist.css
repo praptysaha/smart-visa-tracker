@@ -1,0 +1,356 @@
+.compliance-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 24px 50px;
+    color: #243047;
+}
+
+.compliance-header {
+    margin-bottom: 28px;
+}
+
+.compliance-back-button {
+    border: none;
+    background: transparent;
+    color: #2563eb;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 18px;
+}
+
+.compliance-header h1 {
+    font-size: 30px;
+    margin: 0 0 10px;
+}
+
+.compliance-header p {
+    color: #64748b;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.compliance-message {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.compliance-form-card,
+.compliance-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.compliance-form-card {
+    margin-bottom: 35px;
+}
+
+.compliance-form-card h2,
+.compliance-list-section h2 {
+    font-size: 22px;
+    margin: 0 0 22px;
+}
+
+.compliance-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.compliance-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.compliance-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.compliance-field input,
+.compliance-field select,
+.compliance-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1e293b;
+    background: #ffffff;
+}
+
+.compliance-field input:focus,
+.compliance-field select:focus,
+.compliance-field textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.compliance-item-builder {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.compliance-item-builder h3 {
+    margin: 0 0 18px;
+    font-size: 17px;
+}
+
+.compliance-secondary-button,
+.compliance-primary-button,
+.compliance-remove-button {
+    padding: 10px 17px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.compliance-primary-button {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.compliance-primary-button:hover {
+    background: #1d4ed8;
+}
+
+.compliance-primary-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.compliance-secondary-button {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.compliance-secondary-button:hover {
+    background: #cbd5e1;
+}
+
+.compliance-remove-button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.compliance-remove-button:hover {
+    background: #fecaca;
+}
+
+.compliance-draft-items {
+    margin-top: 22px;
+}
+
+.compliance-draft-items h4 {
+    margin: 0 0 12px;
+}
+
+.compliance-draft-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    margin-bottom: 9px;
+}
+
+.compliance-draft-item label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.compliance-draft-item input {
+    margin-top: 4px;
+}
+
+.compliance-draft-item span,
+.compliance-card-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.compliance-draft-item small,
+.compliance-card-item small {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.compliance-form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.compliance-list-section {
+    margin-top: 35px;
+}
+
+.compliance-list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.compliance-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.compliance-card-header h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.compliance-card-header p {
+    color: #64748b;
+    margin: 0;
+}
+
+.compliance-progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.compliance-progress-track {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.compliance-progress-fill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.compliance-card-items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.compliance-card-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    font-size: 14px;
+}
+
+.compliance-card-item > span {
+    color: #16a34a;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.compliance-card-notes {
+    margin-top: 18px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 7px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.compliance-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.compliance-empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.compliance-empty-state h3 {
+    margin: 0 0 8px;
+}
+
+.compliance-empty-state p {
+    color: #64748b;
+    margin: 0;
+}
+
+.compliance-disclaimer {
+    margin-top: 30px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .compliance-page {
+        padding: 20px 14px 35px;
+    }
+
+    .compliance-header h1 {
+        font-size: 24px;
+    }
+
+    .compliance-form-grid,
+    .compliance-list-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .compliance-form-card,
+    .compliance-card {
+        padding: 17px;
+    }
+
+    .compliance-card-header {
+        flex-direction: column;
+    }
+
+    .compliance-draft-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
