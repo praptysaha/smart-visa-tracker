@@ -1,27 +1,5 @@
-
 const multer = require('multer');
 const path = require('path');
-const fs = require('fs');
-const crypto = require('crypto');
-
-// Document upload directory
-const uploadDir = path.join(__dirname, '../uploads/documents');
-
-fs.mkdirSync(uploadDir, { recursive: true });
-
-// File storage configuration
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        cb(null, uploadDir);
-    },
-
-    filename: (req, file, cb) => {
-        const extension = path.extname(file.originalname).toLowerCase();
-        const uniqueName = `${crypto.randomBytes(16).toString('hex')}${extension}`;
-
-        cb(null, uniqueName);
-    }
-});
 
 // Allowed file types
 const allowedTypes = {
@@ -41,6 +19,9 @@ const fileFilter = (req, file, cb) => {
 
     cb(new Error('Only PDF, JPG, and PNG files are allowed.'));
 };
+
+// Memory storage configuration
+const storage = multer.memoryStorage();
 
 // Upload configuration
 const upload = multer({

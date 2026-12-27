@@ -2,9 +2,42 @@
 const Document = require('../models/Document');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+const { Readable } = require('stream');
+const { pipeline } = require('stream/promises');
+
+const cloudinary = require('../config/cloudinary');
+
+// Upload a file to Cloudinary
+const uploadToCloudinary = (file) => {
+    return new Promise((resolve, reject) => {
+        const extension = path.extname(file.originalname).toLowerCase();
+        const publicId = `smart-visa-tracker/documents/${crypto.randomUUID()}${extension}`;
+
+        const uploadStream = cloudinary.uploader.upload_stream(
+            {
+                resource_type: 'raw',
+                type: 'authenticated',
+                public_id: publicId,
+                overwrite: false
+            },
+            (error, result) => {
+                if (error) {
+                    return reject(error);
+                }
+
+                resolve(result);
+            }
+        );
+
+        uploadStream.end(file.buffer);
+    });
+};
 
 // Upload document
 exports.uploadDocument = async (req, res) => {
+    let uploadedPublicId = null;
+
     try {
         if (!req.file) {
             return res.status(400).json({
@@ -13,11 +46,14 @@ exports.uploadDocument = async (req, res) => {
             });
         }
 
-        const { documentName, documentType, description, expiryDate } = req.body;
+        const {
+            documentName,
+            documentType,
+            description,
+            expiryDate
+        } = req.body;
 
         if (!documentName || !documentType) {
-            fs.unlinkSync(req.file.path);
-
             return res.status(400).json({
                 success: false,
                 message: 'Document name and category are required.'
@@ -36,8 +72,6 @@ exports.uploadDocument = async (req, res) => {
         ];
 
         if (!allowedTypes.includes(documentType)) {
-            fs.unlinkSync(req.file.path);
-
             return res.status(400).json({
                 success: false,
                 message: 'Invalid document category.'
@@ -50,8 +84,6 @@ exports.uploadDocument = async (req, res) => {
             parsedExpiryDate = new Date(expiryDate);
 
             if (Number.isNaN(parsedExpiryDate.getTime())) {
-                fs.unlinkSync(req.file.path);
-
                 return res.status(400).json({
                     success: false,
                     message: 'Invalid expiry date.'
@@ -59,13 +91,18 @@ exports.uploadDocument = async (req, res) => {
             }
         }
 
+        // Upload to private Cloudinary storage
+        const uploadResult = await uploadToCloudinary(req.file);
+
+        uploadedPublicId = uploadResult.public_id;
+
         const document = await Document.create({
             user: req.user.id,
             documentName,
             documentType,
             description: description || '',
             fileName: req.file.originalname,
-            filePath: req.file.filename,
+            filePath: `cloudinary:${uploadResult.public_id}`,
             fileType: req.file.mimetype,
             fileSize: req.file.size,
             expiryDate: parsedExpiryDate
@@ -77,14 +114,24 @@ exports.uploadDocument = async (req, res) => {
             document
         });
     } catch (error) {
-        if (req.file?.path && fs.existsSync(req.file.path)) {
-            fs.unlinkSync(req.file.path);
+        // Remove Cloudinary file if database save fails
+        if (uploadedPublicId) {
+            try {
+                await cloudinary.uploader.destroy(uploadedPublicId, {
+                    resource_type: 'raw',
+                    type: 'authenticated',
+                    invalidate: true
+                });
+            } catch (cleanupError) {
+                console.error('Cloudinary cleanup failed:', cleanupError.message);
+            }
         }
+
+        console.error('Document upload error:', error.message);
 
         res.status(500).json({
             success: false,
-            message: 'Failed to upload document.',
-            error: error.message
+            message: 'Failed to upload document.'
         });
     }
 };
@@ -102,10 +149,11 @@ exports.getDocuments = async (req, res) => {
             documents
         });
     } catch (error) {
+        console.error('Fetch documents error:', error.message);
+
         res.status(500).json({
             success: false,
-            message: 'Failed to fetch documents.',
-            error: error.message
+            message: 'Failed to fetch documents.'
         });
     }
 };
@@ -130,10 +178,11 @@ exports.getDocumentById = async (req, res) => {
             document
         });
     } catch (error) {
+        console.error('Get document error:', error.message);
+
         res.status(500).json({
             success: false,
-            message: 'Failed to fetch document.',
-            error: error.message
+            message: 'Failed to fetch document.'
         });
     }
 };
@@ -153,15 +202,60 @@ exports.downloadDocument = async (req, res) => {
             });
         }
 
-        const filePath = path.resolve(
-            __dirname,
-            '../uploads/documents',
-            document.filePath
-        );
+        // Cloudinary document download
+        if (document.filePath.startsWith('cloudinary:')) {
+            const publicId = document.filePath.replace('cloudinary:', '');
 
+            const extension = path.extname(document.fileName).slice(1);
+
+            const downloadUrl = cloudinary.utils.private_download_url(
+                publicId,
+                extension,
+                {
+                    resource_type: 'raw',
+                    type: 'authenticated',
+                    expires_at: Math.floor(Date.now() / 1000) + 300
+                }
+            );
+
+            const response = await fetch(downloadUrl);
+
+            if (!response.ok || !response.body) {
+                return res.status(404).json({
+                    success: false,
+                    message: 'Document file not found in cloud storage.'
+                });
+            }
+
+            res.setHeader(
+                'Content-Type',
+                document.fileType || 'application/octet-stream'
+            );
+
+            res.setHeader(
+                'Content-Disposition',
+                `attachment; filename="${path.basename(document.fileName).replace(/["\\\r\n]/g, '_')}"`
+            );
+
+            res.setHeader('Content-Length', document.fileSize);
+
+            await pipeline(
+                Readable.fromWeb(response.body),
+                res
+            );
+
+            return;
+        }
+
+        // Backward compatibility for old local documents
         const uploadDirectory = path.resolve(
             __dirname,
             '../uploads/documents'
+        );
+
+        const filePath = path.resolve(
+            uploadDirectory,
+            document.filePath
         );
 
         if (
@@ -174,20 +268,25 @@ exports.downloadDocument = async (req, res) => {
             });
         }
 
-        res.download(filePath, document.fileName);
+        return res.download(filePath, document.fileName);
     } catch (error) {
-        res.status(500).json({
-            success: false,
-            message: 'Failed to download document.',
-            error: error.message
-        });
+        console.error('Document download error:', error.message);
+
+        if (!res.headersSent) {
+            res.status(500).json({
+                success: false,
+                message: 'Failed to download document.'
+            });
+        } else {
+            res.destroy(error);
+        }
     }
 };
 
 // Delete a document
 exports.deleteDocument = async (req, res) => {
     try {
-        const document = await Document.findOneAndDelete({
+        const document = await Document.findOne({
             _id: req.params.id,
             user: req.user.id
         });
@@ -199,33 +298,47 @@ exports.deleteDocument = async (req, res) => {
             });
         }
 
-        const filePath = path.resolve(
-            __dirname,
-            '../uploads/documents',
-            document.filePath
-        );
+        // Delete from Cloudinary
+        if (document.filePath.startsWith('cloudinary:')) {
+            const publicId = document.filePath.replace('cloudinary:', '');
 
-        const uploadDirectory = path.resolve(
-            __dirname,
-            '../uploads/documents'
-        );
+            await cloudinary.uploader.destroy(publicId, {
+                resource_type: 'raw',
+                type: 'authenticated',
+                invalidate: true
+            });
+        } else {
+            // Delete old local file
+            const uploadDirectory = path.resolve(
+                __dirname,
+                '../uploads/documents'
+            );
 
-        if (
-            filePath.startsWith(uploadDirectory + path.sep) &&
-            fs.existsSync(filePath)
-        ) {
-            fs.unlinkSync(filePath);
+            const filePath = path.resolve(
+                uploadDirectory,
+                document.filePath
+            );
+
+            if (
+                filePath.startsWith(uploadDirectory + path.sep) &&
+                fs.existsSync(filePath)
+            ) {
+                fs.unlinkSync(filePath);
+            }
         }
+
+        await document.deleteOne();
 
         res.status(200).json({
             success: true,
             message: 'Document deleted successfully!'
         });
     } catch (error) {
+        console.error('Document delete error:', error.message);
+
         res.status(500).json({
             success: false,
-            message: 'Failed to delete document.',
-            error: error.message
+            message: 'Failed to delete document.'
         });
     }
 };
