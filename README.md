@@ -31,6 +31,7 @@ A full-stack web application that helps travelers manage passports, visas, trave
 ## Technology Stack
 
 ### Frontend
+
 - React 19
 - Vite
 - React Router
@@ -38,6 +39,7 @@ A full-stack web application that helps travelers manage passports, visas, trave
 - Lucide React
 
 ### Backend
+
 - Node.js
 - Express.js
 - MongoDB
@@ -101,7 +103,6 @@ JWT_SECRET=your_secure_jwt_secret
 EMAIL_USER=your_email_address
 EMAIL_APP_PASSWORD=your_email_app_password
 FRONTEND_URL=http://localhost:5173
-
 CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
